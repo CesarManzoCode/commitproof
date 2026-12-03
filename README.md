@@ -3,6 +3,14 @@
 
 CommitProof searches for counterexamples to the durability and consistency guarantees that Multigres states publicly — an acknowledged commit survives failovers, split brain and membership changes — and reports bounded evidence, not proofs: every result is a count of valid runs of a stated fault schedule on one pinned commit (Multigres `e3cbdbb`), with a 95 % bound and the exact exposure, and every violation it found comes with a sealed, replayable history. It is an independent, Jepsen-style verifier written in Go: a reproducible multi-container cluster, seeded fault schedules whose every fault is checked by a predicate before it counts, history checkers validated on synthetic histories and against elle-cli, and deliberately broken builds (mutants) that show the checkers catch what they claim to catch. The normative specification is [`docs/CONTRACT.md`](docs/CONTRACT.md) (version 1.9.0); every number below comes from the evidence under [`evidence/`](evidence/) and is listed with its artifact and hash in [`claims.yaml`](claims.yaml).
 
+<p align="center"><img src=".github/media/commitproof-timeline.webp" alt="Timeline of a real incident report: fault windows, the leader moving from n1 to n2, per-client lanes of operations, completions per gateway, WAL position and status-probe latency over 60 seconds." width="100%"></p>
+
+<sub>Campaign C2, seed 3, real build: the timeline section of an incident report rendered by <code>cpreport</code> from the sealed run in <code>evidence/K6/report</code>. Image from the <a href="https://cesarmanzo-portafolio.vercel.app/projects/commitproof">portfolio</a>.</sub>
+
+<p align="center"><img src=".github/media/commitproof-k7-runs.webp" alt="The K7 campaign matrix: one square per valid run of each campaign and profile, with the ok operations and violations of each, as drawn on the portfolio from evidence/K7/results.json." width="100%"></p>
+
+<sub>K7 run by run, drawn by the <a href="https://cesarmanzo-portafolio.vercel.app/projects/commitproof">portfolio</a> from <code>evidence/K7/results.json</code>; INVALID runs are never counted.</sub>
+
 <!-- README-FINDINGS -->
 ## Findings
 
